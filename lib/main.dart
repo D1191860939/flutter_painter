@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:painter/transform_page.dart';
 
 void main() {
   runApp(const MyApp());
@@ -123,10 +124,26 @@ class _MyHomePageState extends State<MyHomePage> {
       body: SingleChildScrollView(
         child: Column(
           children: [
-            ElevatedButton(onPressed: () {}, child: Text("transform")),
+            _item("transform", TransformPage()),
           ],
         ),
       ),
+    );
+  }
+
+  Widget _item(String text, Widget page) {
+    return Container(
+      width: double.infinity,
+      margin: EdgeInsets.symmetric(horizontal: 16),
+      child: ElevatedButton(
+          onPressed: () {
+            Navigator.push(
+                context, MaterialPageRoute(builder: (context) => page));
+          },
+          child: Text(
+            text,
+            style: TextStyle(fontSize: 14),
+          )),
     );
   }
 }
